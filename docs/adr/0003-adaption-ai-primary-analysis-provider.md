@@ -1,0 +1,3 @@
+# 0003: Adaption AI as Primary Offer Letter Analysis Provider
+
+We call Adaption AI first for Offer Letter extraction and fraud-signal classification. It is reached through its OpenAI-compatible `POST /chat/completions` API with JSON output, and image and PDF input is sent as data URLs. Gemini is the second option, and deterministic PDFBox + regex heuristics always run last. Every provider is optional and fails open to the next one, so uploads never depend on an external AI being available. The score is built from deterministic rule points plus a bounded share (40 %) of the AI's risk score, so the AI cannot single-handedly push a letter to high risk. Request and response shapes are pinned in [docs/api/offer-analysis-contract.md](../api/offer-analysis-contract.md).

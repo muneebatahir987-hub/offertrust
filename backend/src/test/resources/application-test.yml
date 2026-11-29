@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:offertrust-test;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+offertrust:
+  jwt-secret: test-secret
+  seed-demo-data: true
+  analysis:
+    # Never call real AI providers from tests, even if keys exist in the environment
+    adaption:
+      url: ""
+      api-key: ""
+    gemini:
+      api-key: ""

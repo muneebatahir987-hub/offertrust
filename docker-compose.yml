@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: offertrust-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: offertrust
+      POSTGRES_USER: offertrust
+      POSTGRES_PASSWORD: offertrust
+    ports:
+      - "5432:5432"
+    volumes:
+      - offertrust-pgdata:/var/lib/postgresql/data
+
+volumes:
+  offertrust-pgdata:

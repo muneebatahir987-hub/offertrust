@@ -1,0 +1,25 @@
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.jar
+*.war
+*.class
+
+# Local data
+data/
+*.mv.db
+*.trace.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE / logs
+.idea/
+.vscode/
+*.log
+
+# TypeScript incremental build cache
+*.tsbuildinfo
